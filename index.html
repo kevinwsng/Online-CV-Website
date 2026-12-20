@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="id" data-mana="emerald" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kevin Wiyandi — Portofolio Sains Biomedis</title>
+  <meta name="description" content="Portofolio pengenalan diri Kevin Wiyandi (Bekasi, Indonesia · Sains Biomedis)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root, html[data-mana="emerald"] {
+      --canvas:#06090e; --surface:#0c1219; --hairline:rgba(255,255,255,0.08);
+      --grid:rgba(52,211,153,0.055);
+      --mana:#10b981; --mana-bright:#34d399; --mana-soft:rgba(16,185,129,0.14);
+      --gold:#d9a441; --gold-bright:#f2c96b;
+    }
+    html[data-mana="amethyst"] {
+      --canvas:#08060e; --surface:#110d1b; --hairline:rgba(255,255,255,0.09);
+      --grid:rgba(192,132,252,0.06);
+      --mana:#a855f7; --mana-bright:#c084fc; --mana-soft:rgba(168,85,247,0.15);
+      --gold:#d9a441; --gold-bright:#f2c96b;
+    }
+    html { scroll-behavior:smooth; background:var(--canvas); color:#edf2f7; font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
+    body {
+      background-color:var(--canvas);
+      background-image:radial-gradient(ellipse 75% 50% at 12% -6%, var(--mana-soft), transparent 68%),
+                       radial-gradient(ellipse 55% 40% at 90% 6%, rgba(217,164,65,0.11), transparent 72%);
+      background-attachment:fixed;
+    }
+    .grid-bg {
+      position:fixed; inset:0; pointer-events:none; z-index:-1;
+      background-image:linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size:48px 48px;
+      mask-image:radial-gradient(ellipse 85% 70% at 50% 25%, #000 30%, transparent 100%);
+    }
+    .font-display { font-family:'Cinzel',Georgia,serif; }
+    .font-mono { font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; }
+    .surface-card { position:relative; background:var(--surface); border:1px solid var(--hairline); }
+    .card-gleam::before, .gold-gleam::before { content:""; position:absolute; inset-inline:18%; top:-1px; height:1px; pointer-events:none; }
+    .card-gleam::before { background:linear-gradient(90deg,transparent,var(--mana-bright),transparent); opacity:0.7; }
+    .gold-gleam::before { background:linear-gradient(90deg,transparent,var(--gold-bright),transparent); opacity:0.75; }
+    .corner-frame::after {
+      content:""; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none;
+      background:
+        linear-gradient(var(--mana-bright),var(--mana-bright)) top left / 22px 1.5px no-repeat,
+        linear-gradient(var(--mana-bright),var(--mana-bright)) top left / 1.5px 22px no-repeat,
+        linear-gradient(var(--gold-bright),var(--gold-bright)) bottom right / 22px 1.5px no-repeat,
+        linear-gradient(var(--gold-bright),var(--gold-bright)) bottom right / 1.5px 22px no-repeat;
+      opacity:0.7;
+    }
+    .diamond, .diamond-gold { width:6px; height:6px; flex-shrink:0; margin-top:0.45rem; transform:rotate(45deg); }
+    .diamond { background:var(--mana-bright); }
+    .diamond-gold { background:var(--gold-bright); }
+    .mana-text { color:var(--mana-bright); }
+    .mana-bg { background:var(--mana); }
+    .mana-soft-bg { background:var(--mana-soft); }
+    .gold-text { color:var(--gold-bright); }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#06090e]/80 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+      <a href="#hero" class="font-display font-bold text-base sm:text-lg tracking-wide text-white whitespace-nowrap shrink-0">Kevin Wiyandi</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#about" class="hover:text-white whitespace-nowrap">Latar Belakang</a>
+        <a href="#focus" class="hover:text-white whitespace-nowrap">Fokus</a>
+        <a href="#skills" class="hover:text-white whitespace-nowrap">Kompetensi</a>
+        <a href="#organizations" class="hover:text-white whitespace-nowrap">Organisasi</a>
+        <a href="#contact" class="hover:text-white whitespace-nowrap">Kontak</a>
+      </nav>
+      <button id="manaToggle" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-mono border border-white/15 mana-soft-bg mana-text whitespace-nowrap shrink-0">
+        Tema: Emerald
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-10">
+      <div class="surface-card corner-frame card-gleam rounded-3xl p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <p class="font-mono text-xs tracking-[0.22em] mana-text">PERKENALAN DIRI</p>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold leading-tight text-white">Kevin Wiyandi</h1>
+          <p class="font-mono text-xs text-slate-400">Bekasi, Indonesia · Sains Biomedis</p>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+            Seorang introvert yang masih terus berusaha melakukan yang terbaik. Orangnya simpel dan kadang mageran, tapi kalau sudah pegang tanggung jawab atau mulai kerja, pasti dikerjain dengan serius dan tuntas.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#focus" class="px-5 py-2.5 rounded-lg mana-bg text-[#06120d] font-semibold text-sm hover:opacity-90 transition whitespace-nowrap">Lihat Fokus</a>
+            <a href="#contact" class="px-5 py-2.5 rounded-lg border border-white/15 text-sm text-slate-300 hover:text-white transition whitespace-nowrap">Hubungi</a>
+          </div>
+        </div>
+        <div class="lg:col-span-5 lg:border-l lg:border-white/10 lg:pl-10 space-y-4">
+          
+      <div class="flex items-start gap-3.5 py-3.5 border-b border-white/10 last:border-b-0 first:pt-0 last:pb-0">
+        <span class="diamond mt-1.5"></span>
+        <div class="space-y-1">
+          <p class="text-[11px] font-mono text-slate-400">Fokus Saat Ini</p>
+          <p class="font-display text-lg font-bold text-white">Molecular Docking</p>
+          <p class="text-xs text-slate-400 leading-relaxed">Mencoba preparasi protein-ligan, simulasi interaksi, dan pembacaan hasil dasar.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3.5 py-3.5 border-b border-white/10 last:border-b-0 first:pt-0 last:pb-0">
+        <span class="diamond-gold mt-1.5"></span>
+        <div class="space-y-1">
+          <p class="text-[11px] font-mono text-slate-400">Proyek Belajar Mandiri</p>
+          <p class="font-display text-lg font-bold text-white">Neuroscience</p>
+          <p class="text-xs text-slate-400 leading-relaxed">Membaca, menelaah, dan merangkum jurnal ilmiah secara mandiri sebagai catatan pribadi.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3.5 py-3.5 border-b border-white/10 last:border-b-0 first:pt-0 last:pb-0">
+        <span class="diamond-gold mt-1.5"></span>
+        <div class="space-y-1">
+          <p class="text-[11px] font-mono text-slate-400">Program Studi</p>
+          <p class="font-display text-lg font-bold text-white">Sains Biomedis</p>
+          <p class="text-xs text-slate-400 leading-relaxed">Sekolah Kedokteran Hewan dan Biomedis, IPB University.</p>
+        </div>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5 space-y-5">
+        <p class="font-mono text-xs tracking-[0.2em] mana-text">01 / LATAR BELAKANG</p>
+        <h2 class="font-display text-3xl font-bold text-white">Tentang Kevin Wiyandi</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Kenalin, saya Kevin, mahasiswa Sains Biomedis yang cukup introvert dan masih terus mencoba melakukan yang terbaik di setiap kesempatan. Jujur saja saya tipe orang yang simpel dan kadang suka malas di awal, tapi sekalinya sudah mulai mengerjakan sesuatu atau diberi kepercayaan, saya pastikan pekerjaan itu benar-benar dikerjakan dan diselesaikan dengan baik.
+        </p>
+        <div class="pt-4 border-t border-white/10 space-y-4">
+          <p class="font-mono text-xs text-slate-400">RIWAYAT PENDIDIKAN</p>
+          <ol class="relative space-y-4 before:content-[''] before:absolute before:left-[3px] before:top-2 before:bottom-2 before:w-px before:bg-white/15">
+            
+      <li class="relative pl-5 space-y-1">
+        <span class="absolute left-0 top-1.5 w-[7px] h-[7px] rotate-45 mana-bg"></span>
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <p class="text-sm font-semibold text-white">IPB University (Institut Pertanian Bogor)</p>
+          <span class="text-[11px] font-mono mana-text whitespace-nowrap">Jul 2024 - Sekarang</span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">Sekolah Kedokteran Hewan dan Biomedis - Program Studi Sarjana Sains Biomedis</p>
+      </li>
+      <li class="relative pl-5 space-y-1">
+        <span class="absolute left-0 top-1.5 w-[7px] h-[7px] rotate-45 bg-white/30"></span>
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <p class="text-sm font-semibold text-white">SMA Negeri 72 Jakarta</p>
+          <span class="text-[11px] font-mono mana-text whitespace-nowrap">Jul 2021 - Mei 2024</span>
+        </div>
+        
+      </li>
+      <li class="relative pl-5 space-y-1">
+        <span class="absolute left-0 top-1.5 w-[7px] h-[7px] rotate-45 bg-white/30"></span>
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <p class="text-sm font-semibold text-white">SMP Negeri 170 Jakarta</p>
+          <span class="text-[11px] font-mono mana-text whitespace-nowrap">Jun 2018 - Jun 2021</span>
+        </div>
+        
+      </li>
+          </ol>
+        </div>
+      </div>
+      <div class="lg:col-span-7 surface-card gold-gleam rounded-2xl p-6 sm:p-8 border-[#d9a441]/35">
+        <div class="flex items-baseline justify-between gap-4 border-b border-white/10 pb-4 mb-2">
+          <h3 class="font-display text-2xl font-bold gold-text">Volunteer & Pendukung Kompetensi</h3>
+          <span class="font-mono text-xs text-slate-400">9 Arsip</span>
+        </div>
+        <div>
+      <div class="py-3.5 border-b border-white/10 last:border-b-0 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="diamond-gold"></span>
+          <div class="space-y-0.5">
+            <p class="text-sm font-semibold text-white">Relawan Pengajar Panti Asuhan Esther Jakarta</p>
+            <p class="text-xs text-slate-400 leading-relaxed">Kegiatan pengabdian sosial dan pendampingan belajar bagi anak-anak panti asuhan.</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-mono gold-text shrink-0 whitespace-nowrap pt-0.5">Mei 2023 - Nov 2026</span>
+      </div>
+      <div class="py-3.5 border-b border-white/10 last:border-b-0 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="diamond"></span>
+          <div class="space-y-0.5">
+            <p class="text-sm font-semibold text-white">Program Pembinaan Akademik dan Multibudaya (PPAMB) Asrama PKU</p>
+            <p class="text-xs text-slate-400 leading-relaxed">Program pembinaan akademik dan wawasan multibudaya bagi mahasiswa IPB.</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-mono text-slate-400 shrink-0 whitespace-nowrap pt-0.5">Agu 2025</span>
+      </div>
+      <div class="py-3.5 border-b border-white/10 last:border-b-0 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="diamond"></span>
+          <div class="space-y-0.5">
+            <p class="text-sm font-semibold text-white">Participant of the 5th International Summer Course x IVSA Group Exchange</p>
+            <p class="text-xs text-slate-400 leading-relaxed">IVSA Standing Committee on Veterinary Education (SCOVE).</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-mono text-slate-400 shrink-0 whitespace-nowrap pt-0.5">Jul 2026</span>
+      </div>
+      <div class="py-3.5 border-b border-white/10 last:border-b-0 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="diamond"></span>
+          <div class="space-y-0.5">
+            <p class="text-sm font-semibold text-white">Talent pada ARTSCAPE - Himpunan Mahasiswa Arsitektur Lanskap</p>
+            <p class="text-xs text-slate-400 leading-relaxed">Berpartisipasi sebagai talent dalam rangkaian acara ARTSCAPE HIMASKAP IPB.</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-mono text-slate-400 shrink-0 whitespace-nowrap pt-0.5">Okt 2026 - Nov 2026</span>
+      </div>
+      <div class="py-3.5 border-b border-white/10 last:border-b-0 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="diamond"></span>
+          <div class="space-y-0.5">
+            <p class="text-sm font-semibold text-white">Partisipan Bootcamp: Network Pharmacology</p>
+            <p class="text-xs text-slate-400 leading-relaxed">INBIO-BRC: pengenalan pendekatan farmakologi jejaring.</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-mono mana-text shrink-0 whitespace-nowrap pt-0.5">Okt 2026</span>
+      </div>
+      <div class="py-3.5 border-b border-white/10 last:border-b-0 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="diamond"></span>
+          <div class="space-y-0.5">
+            <p class="text-sm font-semibold text-white">Bootcamp: Network Pharmacology Dedicated Learner</p>
+            <p class="text-xs text-slate-400 leading-relaxed">INBIO-BRC: penghargaan peserta aktif selama rangkaian bootcamp.</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-mono mana-text shrink-0 whitespace-nowrap pt-0.5">Okt 2026</span>
+      </div>
+      <div class="py-3.5 border-b border-white/10 last:border-b-0 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="diamond"></span>
+          <div class="space-y-0.5">
+            <p class="text-sm font-semibold text-white">Peserta BIOSCOPE: FROM DATA TO HANDS-ON</p>
+            <p class="text-xs text-slate-400 leading-relaxed">Integrating Bioinformatics and Practical Laboratory Skills for AMR Resilience in One Health.</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-mono mana-text shrink-0 whitespace-nowrap pt-0.5">Nov 2026</span>
+      </div>
+      <div class="py-3.5 border-b border-white/10 last:border-b-0 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="diamond"></span>
+          <div class="space-y-0.5">
+            <p class="text-sm font-semibold text-white">Partisipan AI for Bioinformatics - OmicsLite</p>
+            <p class="text-xs text-slate-400 leading-relaxed">Pengenalan pemanfaatan kecerdasan buatan pada analisis data bioinformatika.</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-mono mana-text shrink-0 whitespace-nowrap pt-0.5">Nov 2026</span>
+      </div>
+      <div class="py-3.5 border-b border-white/10 last:border-b-0 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="diamond"></span>
+          <div class="space-y-0.5">
+            <p class="text-sm font-semibold text-white">Gemini Academy - Student IPB</p>
+            <p class="text-xs text-slate-400 leading-relaxed">Program pengembangan literasi AI untuk mahasiswa IPB University.</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-mono text-slate-400 shrink-0 whitespace-nowrap pt-0.5">Nov 2026</span>
+      </div></div>
+      </div>
+    </section>
+
+    <section id="focus" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 space-y-8">
+      <div>
+        <p class="font-mono text-xs tracking-[0.2em] mana-text">02 / FOKUS & PROYEK PRIBADI</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Eksplorasi & Belajar Mandiri</h2>
+        <p class="text-sm text-slate-400 mt-2 max-w-xl">Gambaran singkat mengenai hal yang sedang difokuskan dan dipelajari secara mandiri saat ini.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <article class="surface-card card-gleam rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3 text-xs font-mono">
+            <span class="text-slate-400">01 · Fokus Saat Ini</span>
+            <span class="gold-text whitespace-nowrap">Sedang Dieksplorasi</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white">Molecular Docking</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Saat ini sedang fokus mencoba dan mempelajari alur kerja molecular docking secara sederhana untuk memahami interaksi awal antara senyawa ligan dan protein target.</p>
+        </div>
+        <ul class="border-t border-white/10 pt-5 space-y-3 text-sm text-slate-300">
+          <li class="flex items-start gap-3 leading-relaxed"><span class="diamond"></span><span>Latihan dasar menyiapkan struktur reseptor (protein) dan ligan.</span></li><li class="flex items-start gap-3 leading-relaxed"><span class="diamond"></span><span>Menjalankan simulasi docking sederhana untuk mengamati posisi ikatan.</span></li><li class="flex items-start gap-3 leading-relaxed"><span class="diamond"></span><span>Belajar membaca skor afinitas ikatan dan meninjau hasil visualisasinya.</span></li>
+        </ul>
+      </article>
+      <article class="surface-card gold-gleam rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3 text-xs font-mono">
+            <span class="text-slate-400">02 · Proyek Pribadi</span>
+            <span class="gold-text whitespace-nowrap">Telaah Jurnal</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white">Belajar Mandiri Neuroscience</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Merupakan proyek belajar mandiri melalui pencarian, pembacaan, dan telaah jurnal ilmiah secara pribadi, lalu disusun menjadi rangkuman catatan untuk memperdalam pemahaman.</p>
+        </div>
+        <ul class="border-t border-white/10 pt-5 space-y-3 text-sm text-slate-300">
+          <li class="flex items-start gap-3 leading-relaxed"><span class="diamond-gold"></span><span>Menelusuri dan membaca artikel jurnal neuroscience sesuai topik yang diminati.</span></li><li class="flex items-start gap-3 leading-relaxed"><span class="diamond-gold"></span><span>Mencatat poin metodologi, temuan utama, serta keterbatasan penelitian secara ringkas.</span></li><li class="flex items-start gap-3 leading-relaxed"><span class="diamond-gold"></span><span>Menyimpan rangkuman pribadi sebagai bahan belajar dan referensi pengenalan.</span></li>
+        </ul>
+      </article></div>
+    </section>
+
+    <section id="skills" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 space-y-8">
+      <div>
+        <p class="font-mono text-xs tracking-[0.2em] mana-text">03 / KOMPETENSI UTAMA</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Tiga Bidang Utama</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="surface-card card-gleam rounded-2xl p-6 space-y-4">
+        <div class="border-b border-white/10 pb-3 space-y-1">
+          <p class="text-[11px] font-mono text-slate-500">01</p>
+          <h3 class="font-display text-xl font-bold text-white">Sains Biomedis &amp; Riset Pribadi</h3>
+          <p class="text-xs text-slate-400">Pembelajaran &amp; Eksplorasi Saat Ini</p>
+        </div>
+        <ul class="space-y-4">
+          
+            <li class="flex items-start gap-3">
+              <span class="diamond"></span>
+              <div class="space-y-0.5 flex-1">
+                <div class="flex justify-between gap-2 text-sm">
+                  <span class="font-medium text-white">Molecular Docking</span>
+                  <span class="text-[11px] font-mono mana-text shrink-0">Fokus Saat Ini</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Eksplorasi sederhana preparasi ligan-reseptor dan simulasi dasar.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="diamond"></span>
+              <div class="space-y-0.5 flex-1">
+                <div class="flex justify-between gap-2 text-sm">
+                  <span class="font-medium text-white">Telaah Jurnal Neuroscience</span>
+                  <span class="text-[11px] font-mono mana-text shrink-0">Belajar Mandiri</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Riset jurnal sendiri dan penyusunan rangkuman catatan pribadi.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="diamond"></span>
+              <div class="space-y-0.5 flex-1">
+                <div class="flex justify-between gap-2 text-sm">
+                  <span class="font-medium text-white">BIOSCOPE: AMR &amp; One Health</span>
+                  <span class="text-[11px] font-mono mana-text shrink-0">Peserta</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Integrasi keterampilan bioinformatika dan praktikum laboratorium.</p>
+              </div>
+            </li>
+        </ul>
+      </div>
+      <div class="surface-card card-gleam rounded-2xl p-6 space-y-4">
+        <div class="border-b border-white/10 pb-3 space-y-1">
+          <p class="text-[11px] font-mono text-slate-500">02</p>
+          <h3 class="font-display text-xl font-bold text-white">Bioinformatika &amp; Literasi AI</h3>
+          <p class="text-xs text-slate-400">Bootcamp &amp; Pelatihan Pendukung</p>
+        </div>
+        <ul class="space-y-4">
+          
+            <li class="flex items-start gap-3">
+              <span class="diamond"></span>
+              <div class="space-y-0.5 flex-1">
+                <div class="flex justify-between gap-2 text-sm">
+                  <span class="font-medium text-white">Network Pharmacology (INBIO-BRC)</span>
+                  <span class="text-[11px] font-mono mana-text shrink-0">Dedicated Learner</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Pengenalan analisis farmakologi jejaring dari bootcamp INBIO-BRC.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="diamond"></span>
+              <div class="space-y-0.5 flex-1">
+                <div class="flex justify-between gap-2 text-sm">
+                  <span class="font-medium text-white">AI for Bioinformatics - OmicsLite</span>
+                  <span class="text-[11px] font-mono mana-text shrink-0">Partisipan</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Pengenalan penerapan kecerdasan buatan untuk data bioinformatika.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="diamond"></span>
+              <div class="space-y-0.5 flex-1">
+                <div class="flex justify-between gap-2 text-sm">
+                  <span class="font-medium text-white">Gemini Academy - Student IPB</span>
+                  <span class="text-[11px] font-mono mana-text shrink-0">Peserta</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Pengembangan literasi AI generatif untuk keperluan akademik.</p>
+              </div>
+            </li>
+        </ul>
+      </div>
+      <div class="surface-card card-gleam rounded-2xl p-6 space-y-4">
+        <div class="border-b border-white/10 pb-3 space-y-1">
+          <p class="text-[11px] font-mono text-slate-500">03</p>
+          <h3 class="font-display text-xl font-bold text-white">Organisasi &amp; Komunikasi</h3>
+          <p class="text-xs text-slate-400">Pengawasan, Komunitas, Sastra &amp; Volunteer</p>
+        </div>
+        <ul class="space-y-4">
+          
+            <li class="flex items-start gap-3">
+              <span class="diamond"></span>
+              <div class="space-y-0.5 flex-1">
+                <div class="flex justify-between gap-2 text-sm">
+                  <span class="font-medium text-white">Pengawasan &amp; Regulasi (DPM KM IPB)</span>
+                  <span class="text-[11px] font-mono mana-text shrink-0">Aktif</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Kajian peraturan, anggaran Ormawa, dan pemantauan laporan.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="diamond"></span>
+              <div class="space-y-0.5 flex-1">
+                <div class="flex justify-between gap-2 text-sm">
+                  <span class="font-medium text-white">Komunitas &amp; Operasional Acara</span>
+                  <span class="text-[11px] font-mono mana-text shrink-0">Aktif</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">GARY IPB, SYMBIOME, VBO (Kompetisi &amp; Logistik), serta PR ADKESMAH.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="diamond"></span>
+              <div class="space-y-0.5 flex-1">
+                <div class="flex justify-between gap-2 text-sm">
+                  <span class="font-medium text-white">Sastra, Administrasi &amp; Pengajaran</span>
+                  <span class="text-[11px] font-mono mana-text shrink-0">Aktif</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">IPB Theater Cheetal, ARTSCAPE, dan Relawan Panti Asuhan Esther.</p>
+              </div>
+            </li>
+        </ul>
+      </div></div>
+    </section>
+
+    <section id="organizations" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 space-y-6">
+      <div>
+        <p class="font-mono text-xs tracking-[0.2em] mana-text">04 / PENGALAMAN ORGANISASI</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Organisasi, Kepanitiaan & Komunitas</h2>
+      </div>
+      <div class="grid grid-cols-1 gap-4">
+      <article class="surface-card rounded-2xl p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-4 space-y-1.5">
+          <p class="text-[11px] font-mono gold-text">Des 2026 - Sekarang</p>
+          <h3 class="font-semibold text-white text-base leading-snug">DPM KM IPB 2026</h3>
+          <p class="text-xs font-mono text-slate-500">Legislatif</p>
+        </div>
+        <div class="md:col-span-8 space-y-3">
+          <p class="text-sm font-semibold mana-text">Staff Komite Pengawas KM IPB</p>
+          <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+            <li class="flex items-start gap-3"><span class="diamond"></span><span>Menyusun dan mengkaji rancangan peraturan, membahas regulasi melalui forum, serta meninjau ketentuan organisasi agar tetap relevan.</span></li><li class="flex items-start gap-3"><span class="diamond"></span><span>Membahas alokasi anggaran Ormawa dan memastikan kelengkapan persetujuan sebelum penyaluran dana.</span></li><li class="flex items-start gap-3"><span class="diamond"></span><span>Mendukung kebutuhan dan koordinasi eksternal serta membangun hubungan dan komunikasi eksternal.</span></li><li class="flex items-start gap-3"><span class="diamond"></span><span>Koordinasi, memantau, dan meninjau laporan Ormawa Pusat dan UKM.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="surface-card rounded-2xl p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-4 space-y-1.5">
+          <p class="text-[11px] font-mono gold-text">Nov 2026 - Sekarang</p>
+          <h3 class="font-semibold text-white text-base leading-snug">GARY (Game Reality Community) IPB</h3>
+          <p class="text-xs font-mono text-slate-500">Komunitas</p>
+        </div>
+        <div class="md:col-span-8 space-y-3">
+          <p class="text-sm font-semibold mana-text">Community Manager; Social Media Coordinator</p>
+          <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+            <li class="flex items-start gap-3"><span class="diamond"></span><span>Merancang materi visual dan mempromosikan program komunitas seperti pertemuan mingguan kepada para anggota.</span></li><li class="flex items-start gap-3"><span class="diamond"></span><span>Mengelola pertemuan rutin mingguan, dokumentasi kegiatan, serta menampung masukan tiap kegiatan.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="surface-card rounded-2xl p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-4 space-y-1.5">
+          <p class="text-[11px] font-mono gold-text">Mar 2026 - Des 2026</p>
+          <h3 class="font-semibold text-white text-base leading-snug">Synergy of Biomedical Sciences (SYMBIOME) 2026</h3>
+          <p class="text-xs font-mono text-slate-500">Akademik &amp; Riset</p>
+        </div>
+        <div class="md:col-span-8 space-y-3">
+          <p class="text-sm font-semibold mana-text">Education and Learning Staff</p>
+          <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+            <li class="flex items-start gap-3"><span class="diamond"></span><span>Memfasilitasi pengembangan kapasitas akademik, mewadahi, dan mengapresiasi prestasi mahasiswa program studi sarjana Sains Biomedis.</span></li><li class="flex items-start gap-3"><span class="diamond"></span><span>Sebelumnya bekerja sebagai Staf Logistik Work Your Way (Sept 2026) dan Staf Logistik BIOINSIGHT (Mei 2026 - Sept 2026).</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="surface-card rounded-2xl p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-4 space-y-1.5">
+          <p class="text-[11px] font-mono gold-text">Jun 2026 - Nov 2026</p>
+          <h3 class="font-semibold text-white text-base leading-snug">BEM SKHB 2026 - Kabinet Panthera</h3>
+          <p class="text-xs font-mono text-slate-500">Kepanitiaan</p>
+        </div>
+        <div class="md:col-span-8 space-y-3">
+          <p class="text-sm font-semibold mana-text">Veterinary Biomedicine Olympics SKHB IPB (VBO) - Competition Division Staff</p>
+          <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+            <li class="flex items-start gap-3"><span class="diamond"></span><span>Memastikan pertandingan dilaksanakan tepat waktu sesuai dengan jadwal dan mengatur alur jalannya pertandingan.</span></li><li class="flex items-start gap-3"><span class="diamond"></span><span>Melakukan rekap data hasil pertandingan dan menjadi penghubung antara tim, wasit, serta panitia.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="surface-card rounded-2xl p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-4 space-y-1.5">
+          <p class="text-[11px] font-mono gold-text">Apr 2026 - Nov 2026</p>
+          <h3 class="font-semibold text-white text-base leading-snug">IPB Theater Cheetal</h3>
+          <p class="text-xs font-mono text-slate-500">Seni &amp; Sastra</p>
+        </div>
+        <div class="md:col-span-8 space-y-3">
+          <p class="text-sm font-semibold mana-text">Sekretaris Bendahara Divisi Apresiasi Karya Sastra</p>
+          <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+            <li class="flex items-start gap-3"><span class="diamond"></span><span>Menyusun pemasukan dan pengeluaran dana, mencatat notulensi rapat, dan membuat laporan keuangan.</span></li><li class="flex items-start gap-3"><span class="diamond"></span><span>Melakukan pertemuan membaca mingguan dengan para anggota dan melakukan review terhadap suatu karya sastra.</span></li><li class="flex items-start gap-3"><span class="diamond"></span><span>Sebelumnya menjadi Script Reader untuk CELESTIAL 2026 (Agu 2026), melakukan seleksi dan menilai kelayakan naskah untuk dipentaskan dalam suatu acara.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="surface-card rounded-2xl p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-4 space-y-1.5">
+          <p class="text-[11px] font-mono gold-text">Okt 2025 - Des 2025</p>
+          <h3 class="font-semibold text-white text-base leading-snug">BEM SKHB 2025 - Kabinet Phoenix</h3>
+          <p class="text-xs font-mono text-slate-500">Kepanitiaan</p>
+        </div>
+        <div class="md:col-span-8 space-y-3">
+          <p class="text-sm font-semibold mana-text">Veterinary Biomedicine Olympics SKHB IPB (VBO) - Logistik</p>
+          <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+            <li class="flex items-start gap-3"><span class="diamond"></span><span>Memastikan barang yang dibutuhkan untuk keperluan acara terpenuhi dan mengatur lighting yang digunakan selama closing acara.</span></li><li class="flex items-start gap-3"><span class="diamond"></span><span>Mengatur dan memastikan ruangan yang digunakan selama berlangsungnya acara sudah sesuai.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="surface-card rounded-2xl p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-4 space-y-1.5">
+          <p class="text-[11px] font-mono gold-text">Sept 2025 - Okt 2025</p>
+          <h3 class="font-semibold text-white text-base leading-snug">BEM SKHB 2025 - Kabinet Phoenix</h3>
+          <p class="text-xs font-mono text-slate-500">Kepanitiaan</p>
+        </div>
+        <div class="md:col-span-8 space-y-3">
+          <p class="text-sm font-semibold mana-text">Staff Advokasi dan Kesejahteraan Mahasiswa - Public Relations</p>
+          <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+            <li class="flex items-start gap-3"><span class="diamond"></span><span>Menjadi penghubung antara organisasi dengan pihak luar dan memastikan konfirmasi kehadiran kepada tamu undangan, dosen, maupun pihak eksternal.</span></li><li class="flex items-start gap-3"><span class="diamond"></span><span>Menyambut, mendampingi, dan melayani tamu selama berlangsungnya acara.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="surface-card rounded-2xl p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-4 space-y-1.5">
+          <p class="text-[11px] font-mono gold-text">Mei 2025 - Nov 2025</p>
+          <h3 class="font-semibold text-white text-base leading-snug">Synergy of Biomedical Sciences (SYMBIOME) 2025</h3>
+          <p class="text-xs font-mono text-slate-500">Akademik &amp; Riset</p>
+        </div>
+        <div class="md:col-span-8 space-y-3">
+          <p class="text-sm font-semibold mana-text">Staff OLD - BIOSCOPE</p>
+          <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+            <li class="flex items-start gap-3"><span class="diamond"></span><span>Memastikan acara berlangsung dengan lancar dan menyediakan akses internet serta keperluan barang-barang lainnya.</span></li>
+          </ul>
+        </div>
+      </article></div>
+    </section>
+
+    <section id="contact" class="max-w-4xl mx-auto px-5 sm:px-8 py-20">
+      <div class="surface-card corner-frame gold-gleam rounded-3xl p-8 sm:p-12 text-center space-y-6">
+        <div class="space-y-2">
+          <p class="font-mono text-xs tracking-[0.2em] mana-text">05 / KONTAK & KOLABORASI</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Mari Terhubung</h2>
+          <p class="text-sm text-slate-300 max-w-lg mx-auto">Terbuka untuk diskusi akademik, kolaborasi organisasi, maupun bertukar referensi seputar molecular docking dan neuroscience.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="mailto:kevinwiyandi33@gmail.com" class="px-5 py-2.5 rounded-lg mana-bg text-[#06120d] font-semibold text-sm whitespace-nowrap">Kirim Email</a>
+          <a href="https://www.linkedin.com/in/kevin-wiyandi" target="_blank" rel="noreferrer" class="px-5 py-2.5 rounded-lg border border-white/15 text-sm text-white whitespace-nowrap">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-6 text-center text-xs text-slate-400">
+    © 2026 Kevin Wiyandi · Bekasi, Indonesia
+  </footer>
+
+  <script>
+    const html = document.documentElement;
+    const manaToggle = document.getElementById('manaToggle');
+    manaToggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-mana') === 'emerald' ? 'amethyst' : 'emerald';
+      html.setAttribute('data-mana', next);
+      manaToggle.textContent = next === 'emerald' ? 'Tema: Emerald' : 'Tema: Amethyst';
+    });
+  </script>
+</body>
+</html>
